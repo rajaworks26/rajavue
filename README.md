@@ -228,7 +228,7 @@ For series, episodes are grouped by season. RAJAVUE remembers which episode you 
 
 ### Search
 
-Search looks across every source you added at the same time: live channels, movies, and series. Each title shows once with its poster, year, sources and copy count, instead of one row per copy. Open the title to pick a copy, or tap Play Best Source.
+Search looks across every source you added at the same time: live channels, movies, and series. Each title shows once with its poster, year, sources and copy count, instead of one row per copy. Open the title to pick a copy, or tap Play Best Source. Franchise collections with numbered names, like a film series listed as part 1, part 2 and so on in one source and by proper title in another, merge into the same titles. Combined two-part editions stay as their own labelled title. Movies rank before series and live channels, and franchise films list in year order, so a future series never sits above the films. Best Match only appears for an exact title match.
 
 ### Player
 
