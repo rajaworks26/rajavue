@@ -288,6 +288,11 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
 ## Troubleshooting
 
+### Movies or Series blank, or bottom menu missing after Search
+
+- Update to the latest RAJAVUE first. Version 0.9.21 fixed Movies and Series opening with a header and chips over a blank grid, and the bottom menu staying hidden after leaving Search. The first posters now show as soon as you open Movies or Series, and Back or a tab tap out of Search always brings the bottom menu back.
+- If a grid is ever blank on the latest version, tap another category chip, then All. If it stays blank, note the count in the header and send a screenshot when asking for help.
+
 ### App closes, screens overlap, or preview spins forever
 
 - Update to the latest RAJAVUE first. Version 0.9.20 fixed fast tab switching showing two screens at once, large libraries using too much memory, and the Live preview spinning forever on a stalled channel.
