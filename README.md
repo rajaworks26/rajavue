@@ -316,7 +316,7 @@ Logins travel encrypted with a one-time key from the QR code and are re-encrypte
 
 Settings > About > **Get RAJAVUE** shows a QR code friends can scan to download the latest RAJAVUE from GitHub releases, with the Downloader code **5675968** under it for Fire TV.
 
-RAJAVUE checks for a new version on GitHub when you open the app and when you come back to it. When an update is out, a popup shows what changed. You can choose:
+RAJAVUE checks for a new version on GitHub when you open the app and when you come back to it, at most every 5 minutes. A release published minutes after your last check still appears by itself, and a failed check retries in about 2 minutes. When an update is out, a popup shows what changed. You can choose:
 
 - **Update now:** downloads and installs the update. It installs over the old version and keeps your logins, profiles, history, and settings.
 - **Later:** be reminded again in a few hours.
@@ -324,7 +324,7 @@ RAJAVUE checks for a new version on GitHub when you open the app and when you co
 
 The popup never interrupts a video. If an update is found while you are watching, it waits until you are back browsing. You can turn the automatic check off in **Settings > Sync > Check for app updates**.
 
-After updating, the first open shows a short **What's new** popup. You can also check manually any time in **Settings > About > Check for updates**. About also has **Check automatically**, **Show what's new after an update**, and **Test builds**. Test builds are off by default; turning them on also offers test releases published on GitHub before a full release, which can have rough edges.
+If a download or the Android installer fails, RAJAVUE says why and offers **Retry** and **Open release page**. It never fails silently. After updating, the first open shows a short **What's new** popup. You can also check manually any time in **Settings > About > Check for updates**. About also has **Check automatically**, **Show what's new after an update**, and **Test builds**. Test builds are off by default; turning them on also offers test releases published on GitHub before a full release, which can have rough edges.
 
 Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
