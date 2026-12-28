@@ -410,3 +410,5 @@ No. Updates install over the old version and keep your logins, profiles, history
 
 **I am stuck. Where do I start?**
 Open the in-app Quick Guide in **Settings > About > Quick guide**, then check the [Troubleshooting](#troubleshooting) section above. Most problems are a wrong server address, a missing port number, or weak Wi-Fi.
+
+- **Screens overlapping or ghosting:** update to 0.9.29 or newer. Home rows, tab switches and Settings cards were fixed so headings, posters and cards no longer paint over each other. The opening animation plays on cold start; turn it off in Settings, Appearance, Opening animation.
