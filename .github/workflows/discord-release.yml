@@ -1,0 +1,295 @@
+name: Discord Release Announcements
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to announce (blank = latest published release)
+        required: false
+        type: string
+      dry_run:
+        description: Dry run (print only, send nothing)
+        required: true
+        type: boolean
+        default: true
+      force:
+        description: Re-announce even if this tag was already announced
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discord-release
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    if: github.event_name != 'release' || github.event.release.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load announcement state
+        run: |
+          mkdir -p .discord-state
+          echo '{}' > .discord-state/state.json
+          if git ls-remote --exit-code --heads origin discord-state >/dev/null 2>&1; then
+            git fetch --depth=1 origin discord-state
+            git show FETCH_HEAD:state.json > .discord-state/state.json || echo '{}' > .discord-state/state.json
+          fi
+
+      - name: Publish to Discord
+        env:
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          FORCE: ${{ github.event.inputs.force }}
+          DISCORD_ANNOUNCEMENTS_WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS_WEBHOOK }}
+          DISCORD_CHANGELOG_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+          DISCORD_DOWNLOADS_WEBHOOK: ${{ secrets.DISCORD_DOWNLOADS_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, time, urllib.request, urllib.error
+          from datetime import datetime
+
+          ENV = os.environ
+          REPO = ENV["REPO"]
+          DRY = ENV.get("DRY_RUN", "") == "true"
+          FORCE = ENV.get("FORCE", "") == "true"
+          errors = []
+
+          def req(method, url, body=None, headers=None):
+              data = json.dumps(body).encode() if body is not None else None
+              h = {"User-Agent": "rajavue-release-bot"}
+              if headers:
+                  h.update(headers)
+              if body is not None:
+                  h["Content-Type"] = "application/json"
+              r = urllib.request.Request(url, data=data, method=method, headers=h)
+              try:
+                  with urllib.request.urlopen(r, timeout=30) as resp:
+                      return resp.status, resp.read().decode()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode(errors="ignore")
+              except Exception as e:
+                  return 0, type(e).__name__
+
+          def trunc(s, n):
+              return s if len(s) <= n else s[: n - 1] + "\u2026"
+
+          def first_sentence(s):
+              m = re.match(r"(.+?[.!?])(\s|$)", s)
+              return m.group(1) if m else s
+
+          if ENV["EVENT"] == "release":
+              rel = json.load(open(ENV["GITHUB_EVENT_PATH"]))["release"]
+          else:
+              t = ENV.get("TAG", "").strip()
+              path = "releases/tags/" + t if t else "releases/latest"
+              s, body = req("GET", "https://api.github.com/repos/%s/%s" % (REPO, path),
+                            headers={"Authorization": "Bearer " + ENV["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+              if s != 200:
+                  sys.exit("::error::Could not load release (HTTP %s)" % s)
+              rel = json.loads(body)
+
+          if rel.get("draft"):
+              print("Draft release ignored.")
+              sys.exit(0)
+
+          tag = rel["tag_name"]
+          name = rel.get("name") or tag
+          html_url = rel["html_url"]
+          pre = bool(rel.get("prerelease")) or bool(re.search(r"(?i)(alpha|beta|rc\d*|preview)", tag))
+          stamp = rel.get("published_at") or rel.get("created_at")
+          date_txt = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").strftime("%B %d, %Y").replace(" 0", " ")
+          label = " (PRERELEASE / BETA)" if pre else ""
+          color = 0xE67E22 if pre else 0x3498DB
+          footer = {"text": "RAJAVUE \u2022 Your media. Your sources. Your experience."}
+          notes = (rel.get("body") or "").replace("\r\n", "\n").strip()
+
+          CATS = [("breaking", "Breaking changes"), ("known", "Known issues"), ("new", "New features"),
+                  ("feature", "New features"), ("added", "New features"), ("improv", "Improvements"),
+                  ("enhanc", "Improvements"), ("changed", "Improvements"), ("fix", "Bug fixes"), ("bug", "Bug fixes")]
+
+          def cat(title):
+              for k, v in CATS:
+                  if k in title.lower():
+                      return v
+              return title.strip(" :*#")
+
+          secs, cur = {}, None
+          for ln in notes.split("\n"):
+              s = ln.strip()
+              if not s:
+                  continue
+              m = re.match(r"^#{1,6}\s*(.+?)\s*#*$", s) or re.match(r"^\*\*(.+?)\*\*:?$", s)
+              if m:
+                  cur = cat(m.group(1))
+                  secs.setdefault(cur, [])
+                  continue
+              s = re.sub(r"^[-*+]\s+", "", s)
+              secs.setdefault(cur or "Release notes", []).append(s)
+          secs = {k: v for k, v in secs.items() if v}
+          order = ["New features", "Improvements", "Bug fixes", "Breaking changes", "Known issues"]
+          keys = [k for k in order if k in secs] + [k for k in secs if k not in order]
+
+          flat = [x for k in keys if k not in ("Breaking changes", "Known issues") for x in secs[k]]
+          summary = first_sentence(flat[0]) if flat else "A new RAJAVUE release is available."
+          highlights = "\n".join("\u2022 " + trunc(first_sentence(x), 180) for x in flat[:5]) or "See the full release notes."
+
+          for u in [html_url] + [a["browser_download_url"] for a in rel.get("assets", [])[:1]]:
+              s, _ = req("HEAD", u)
+              if s in (0, 401, 403, 404):
+                  print("::warning::A release link is not publicly reachable (HTTP %s). Members without repository access cannot open it." % s)
+                  break
+
+          state = json.load(open(".discord-state/state.json"))
+          done = state.setdefault("announced", {}).setdefault(tag, {})
+
+          def send(secret, payload, msg_id=None):
+              url = ENV.get(secret, "")
+              if not url:
+                  errors.append(secret)
+                  print("::error::%s is not set" % secret)
+                  return None
+              p = dict(payload)
+              if msg_id:
+                  p.pop("username", None)
+              s, t = 0, ""
+              for a in range(4):
+                  if msg_id:
+                      s, t = req("PATCH", url + "/messages/" + msg_id, p)
+                  else:
+                      s, t = req("POST", url + "?wait=true", p)
+                  if s == 429:
+                      try:
+                          wait = float(json.loads(t).get("retry_after", 2))
+                      except Exception:
+                          wait = 2
+                      time.sleep(min(wait, 30) + 0.5)
+                      continue
+                  if s >= 500 or s == 0:
+                      time.sleep(2 * (a + 1))
+                      continue
+                  break
+              if msg_id and s == 404:
+                  return send(secret, payload, None)
+              if s not in (200, 204):
+                  errors.append(secret)
+                  print("::error::%s: Discord returned HTTP %s" % (secret, s))
+                  return None
+              try:
+                  return json.loads(t)
+              except Exception:
+                  return {}
+
+          def wrap(embeds):
+              return {"username": "RAJAVUE Releases", "allowed_mentions": {"parse": []}, "embeds": embeds}
+
+          ann = {"title": trunc("\U0001F680 " + name + label, 256), "url": html_url, "color": color,
+                 "description": trunc(summary, 600), "timestamp": stamp, "footer": footer,
+                 "fields": [
+                     {"name": "Version", "value": trunc(tag, 100), "inline": True},
+                     {"name": "Released", "value": date_txt, "inline": True},
+                     {"name": "Type", "value": "Prerelease / beta" if pre else "Stable", "inline": True},
+                     {"name": "Highlights", "value": trunc(highlights, 1024)},
+                     {"name": "Links", "value": "[Official download](%s) \u2022 [Full release notes](%s)" % (html_url, html_url)}]}
+
+          chunks, curc = [], ""
+          lines = []
+          for k in keys:
+              lines.append("**%s**" % k)
+              lines += ["\u2022 " + trunc(x, 1500) for x in secs[k]]
+              lines.append("")
+          if not lines:
+              lines = ["No release notes were provided for this release."]
+          for ln in lines:
+              if len(curc) + len(ln) + 1 > 3800:
+                  chunks.append(curc)
+                  curc = ""
+              curc += ln + "\n"
+          chunks.append(curc)
+          head = "**Version:** %s \u2022 **Released:** %s\n\n" % (tag, date_txt)
+          cl_msgs = []
+          for i, c in enumerate(chunks[:6]):
+              e = {"description": (head if i == 0 else "") + c.strip(), "color": color, "footer": footer}
+              if i == 0:
+                  e["title"] = trunc("\U0001F4CB " + name + " \u2014 Changelog" + label, 256)
+                  e["url"] = html_url
+                  e["timestamp"] = stamp
+              cl_msgs.append(e)
+          more = "\n\n[Full release notes](%s)" % html_url
+          cl_msgs[-1]["description"] = trunc(cl_msgs[-1]["description"], 4096 - len(more)) + more
+
+          apks = [a for a in rel.get("assets", []) if a["name"].lower().endswith(".apk")]
+          files = "\n".join("[%s](%s) \u2014 %.1f MB" % (a["name"], a["browser_download_url"], a["size"] / 1048576.0) for a in apks)
+          files = files or "No APK is attached to this release yet. See the [release page](%s)." % html_url
+          dl = {"title": trunc("\U0001F4E5 Latest download \u2014 " + tag, 256), "url": html_url, "color": 0x2ECC71,
+                "description": "This message is updated automatically with every stable release.",
+                "timestamp": stamp, "footer": footer,
+                "fields": [
+                    {"name": "Latest version", "value": "%s \u2022 %s" % (tag, date_txt)},
+                    {"name": "APK files", "value": trunc(files, 1024)},
+                    {"name": "Install (Android phone)", "value": "Download the .apk, open it, allow installs from your browser or Files app if Android asks, then tap Install."},
+                    {"name": "Install (Fire TV / Android TV)", "value": "Install Downloader, turn on Install unknown apps for it, open the release page address in Downloader, download the .apk and choose Install."},
+                    {"name": "Update", "value": "Install the new version over the old one. Do not uninstall first, or you will lose your logins, profiles, history and settings."},
+                    {"name": "Security", "value": "Only download RAJAVUE from the official release link. Never share logins, playlist links or API keys."}]}
+
+          jobs = [("announcements", "DISCORD_ANNOUNCEMENTS_WEBHOOK", [ann]),
+                  ("changelog", "DISCORD_CHANGELOG_WEBHOOK", cl_msgs),
+                  ("downloads", "DISCORD_DOWNLOADS_WEBHOOK", [dl])]
+          changed = False
+          for key, secret, embeds in jobs:
+              if done.get(key) and not FORCE:
+                  print("%s: already announced for %s, skipping." % (key, tag))
+                  continue
+              if key == "downloads" and pre:
+                  print("downloads: prerelease, latest-download message left unchanged.")
+                  continue
+              if DRY:
+                  print("DRY RUN %s: %d embed(s) for %s" % (key, len(embeds), tag))
+                  continue
+              if key == "changelog":
+                  ok = True
+                  for e in embeds:
+                      ok = bool(send(secret, wrap([e]))) and ok
+                  res = {} if ok else None
+              elif key == "downloads":
+                  res = send(secret, wrap(embeds), state.get("downloads_message_id"))
+                  if res and res.get("id"):
+                      state["downloads_message_id"] = res["id"]
+                      state["downloads_tag"] = tag
+              else:
+                  res = send(secret, wrap(embeds))
+              if res is not None:
+                  done[key] = True
+                  changed = True
+                  print("%s: published for %s" % (key, tag))
+
+          if changed:
+              json.dump(state, open(".discord-state/state.json", "w"), indent=2)
+              open(".discord-state/changed", "w").write("1")
+          if errors:
+              sys.exit("One or more Discord posts failed: " + ", ".join(sorted(set(errors))))
+          PY
+
+      - name: Save announcement state
+        if: ${{ always() && hashFiles('.discord-state/changed') != '' }}
+        run: |
+          cp .discord-state/state.json "$RUNNER_TEMP/state.json"
+          git config user.name "rajavue-release-bot"
+          git config user.email "rajavue-release-bot@users.noreply.github.com"
+          git checkout --orphan discord-state-new
+          git rm -rf --quiet .
+          cp "$RUNNER_TEMP/state.json" state.json
+          git add state.json
+          git commit -q -m "Update Discord release state"
+          git push --force origin HEAD:refs/heads/discord-state
