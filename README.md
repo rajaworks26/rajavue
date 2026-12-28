@@ -194,6 +194,8 @@ Your Trakt sign-in stays on your device and refreshes by itself. Disconnect anyt
 
 ## How to use RAJAVUE
 
+**Back** returns to the page you were on, at the same place: open a title from Movies, Series, Search or Home and Back lands back there with your category, sort, search and scroll position kept. Settings pages step back one at a time, and the player returns to the title page. Tapping a bottom tab resets that tab to its start. Only Back on Home asks to exit.
+
 ### Home
 
 Home is your starting screen. At the top is a large featured title. Below it you will find rows such as **Continue Watching**, recently added movies and series, live favourites, and your watchlist. Tap any poster to open its page, or tap Play to start watching.
