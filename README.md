@@ -310,6 +310,11 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 - If a Live preview says **Preview unavailable, tap to watch**, that channel's preview stream stalled twice. Tap it to watch fullscreen, or pick another channel. The channel itself may still play fine fullscreen.
 - If posters look blank after heavy browsing, close and reopen the app. RAJAVUE keeps a limited poster cache so big libraries cannot fill the device memory.
 
+### The app closed during a big sync
+
+- Very large playlists, guides and catalogues now load in pieces instead of all at once, so a 50,000 channel account should not run the app out of memory.
+- If it still closes, reopen RAJAVUE and check **Settings > About > Last crash**. That summary is safe to share: it has no server, username, password or keys in it.
+
 ### Xtream sync stops halfway, or the playlist says Partial
 
 - Very large Xtream accounts can drop the connection while movies or series load. RAJAVUE loads live channels first, then movies and series group by group, and keeps every finished section and group. Nothing already loaded is wiped because a later group failed.
