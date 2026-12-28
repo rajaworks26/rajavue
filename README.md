@@ -47,11 +47,11 @@ When you install a newer version later, it installs over the old version and kee
 1. On your Fire TV, install the free **Downloader** app from the Amazon Appstore if you do not already have it.
 2. Go to **Settings > My Fire TV > Developer options**.
 3. Turn on **Install unknown apps** (or **Apps from unknown sources**) for Downloader.
-4. Open Downloader and enter the RAJAVUE release address:
+4. Open Downloader and enter the RAJAVUE Downloader code:
 
-   `https://github.com/rajaworks26/rajavue/releases/latest`
+   **5675968**
 
-   If typing the full address is slow, you can open that link on your phone first and use a short link service you trust to make a shorter address to type. Only use a short link you created yourself from the address above.
+   That is `aftv.news/5675968`, which goes to the latest RAJAVUE release. You can also type the full release address instead: `https://github.com/rajaworks26/rajavue/releases/latest`
 5. Download the `.apk` file, then choose **Install**.
 6. Open RAJAVUE from your apps list.
 
@@ -238,7 +238,7 @@ Search also reads the TV guide. Search a game like **leafs vs NY Rangers**, **ha
 
 While something is playing:
 
-- **Display:** tap the fullscreen button to cycle Fit (whole picture, black bars), Stretch (fills the whole screen with nothing cut off, slight stretch), Fill screen (fills and crops the edges), and 16:9 (forces a 16:9 picture). Long-press the button, or open player settings and tap Display, to pick directly. Apply to all channels is on by default; turn it off to remember a different Display choice per channel. Live channels show the whole picture by default so scores and tickers are never cut off. Movies and series fill the screen by default.
+- **Display:** Auto is the default for live, movies and series. It formats video to your screen automatically without cropping or zooming too far: it fills the screen only when the video and screen shapes nearly match (cropping 5% or less, like 16:9 on a 16:9 TV), otherwise it fits the whole picture with bars (4:3 shows pillarboxed, wide movies letterboxed, live scores and tickers never cut off). Tap the fullscreen button to cycle Auto, Fit (whole picture, black bars), Stretch (fills the whole screen with nothing cut off, slight stretch), Fill screen (fills and crops the edges), and 16:9 (forces a 16:9 picture). Long-press the button, or open player settings and tap Display, to pick directly and see why Auto chose Fit or Fill. Apply to all channels is on by default; turn it off to remember a different Display choice per channel. A Display choice you already saved stays as you set it.
 - **Quality:** in player settings, tap Quality to see Automatic plus every quality the stream offers, with resolution and Mbps, for example 1920 x 1080 at 4.7 Mbps. Picking one locks it for that playback; Automatic lets the app choose. Streams with only one quality say so.
 - **CC button:** turn subtitles on or off, pick a subtitle or audio track, and adjust subtitle size and position.
 - **Audio tracks:** switch language or audio format if the video includes more than one.
@@ -295,9 +295,22 @@ Settings is laid out as simple cards. Tap a card to open that section:
 
 ---
 
+## Sync phone and TV
+
+Copy your setup between phone and TV on your home Wi-Fi. No cloud account, and nothing leaves your home network.
+
+1. On the TV, open **Settings > Sync > Sync with another device** and tap **Receive on this device**. A QR code and a 6-digit code appear.
+2. On the phone, open the same screen, tick what to send (playlists and logins, settings and library logins, profiles, favourites, history and Continue Watching, watchlist, hidden categories, channels and countries), then tap **Send to another device**.
+3. Scan the TV QR code with the phone camera, or type the address, code and key shown on the TV.
+4. The TV shows what arrived. Tap **Accept** to merge, or **Reject** to change nothing.
+
+Logins travel encrypted with a one-time key from the QR code and are re-encrypted on the receiving device. The code works once and expires in 10 minutes. Only do this on your own home Wi-Fi, and only scan codes you created. Playlists that already exist on the TV are matched and updated, not duplicated. Newer Continue Watching positions win, and favourites, watchlist and hidden items are combined. Nothing on the receiving device is deleted. After syncing, sync playlists and libraries on the TV to load their channels and titles. Plex and Jellyfin logins transfer encrypted the same way; if a library will not connect after, sign in again with its PIN on the TV. Local playlist files stay on the device they were added on.
+
+**Backup file:** on the same screen, **Export backup** saves a password-encrypted file with the ticked sections, and **Import backup** merges it on another device after asking. Use this when the devices are not on the same Wi-Fi. Keep the file and password private, the file contains your logins.
+
 ## Updates
 
-Settings > About > **Get RAJAVUE** shows a QR code friends can scan to download the latest RAJAVUE from GitHub releases.
+Settings > About > **Get RAJAVUE** shows a QR code friends can scan to download the latest RAJAVUE from GitHub releases, with the Downloader code **5675968** under it for Fire TV.
 
 RAJAVUE checks for a new version on GitHub when you open the app and when you come back to it. When an update is out, a popup shows what changed. You can choose:
 
