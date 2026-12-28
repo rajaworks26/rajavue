@@ -211,7 +211,7 @@ The **Live** screen is your TV guide.
 - Channels are listed with their channel numbers, logos, what is on now, and what is on next.
 - Tap or select a channel to preview it, then open it full screen to watch.
 - Mark channels as **favourites** so they are easy to find. Long-press a channel for favourites, favourite order, and Assign guide.
-- You can **hide categories** you never watch, so the guide stays clean. Hidden categories can be brought back in Settings.
+- You can **hide categories** you never watch in Live, Movies and Series, so every screen stays clean. Long-press a category chip in Movies or Series to hide it, or open **Manage categories**. Hidden titles leave Browse, Home and Search, unless the same title also has a visible copy. Bring categories back in Manage categories or Settings, Playlists, Hidden categories.
 - If your provider supports it, **catch-up** lets you watch programmes that already aired. Look for past programmes in the guide.
 - **Radar** shows programmes that just started and programmes starting soon, so you can quickly find something to watch.
 - Set **reminders** for upcoming programmes so RAJAVUE lets you know before they start.
@@ -220,13 +220,13 @@ The **Live** screen is your TV guide.
 
 Browse by category, or sort by recently added, name, or year. Tap a poster to open the title page, where you can read the overview, see the IMDb score if you added an OMDb key, and choose what to play.
 
-If the same movie or episode exists in more than one of your sources, RAJAVUE groups the copies together into one title. **Play Best Source** picks the best copy for you, based on things like quality and reliability, so one tap on Play just works. If you prefer a different copy, open the copies list on the title page and pick the one you want.
+If the same movie or episode exists in more than one of your sources, RAJAVUE groups the copies together into one title. **Play Best Source** picks the best copy for you, based on things like quality and reliability, so one tap on Play just works. If you prefer a different copy, open the copies list on the title page and pick the one you want. CAM and pre-release copies are labelled CAM and ranked last. They are never picked as Best Source while a normal copy exists.
 
 For series, episodes are grouped by season. RAJAVUE remembers which episode you watched last.
 
 ### Search
 
-Search looks across every source you added at the same time: live channels, movies, and series. Type a title once and see every copy you have, instead of searching each app separately.
+Search looks across every source you added at the same time: live channels, movies, and series. Each title shows once with its poster, year, sources and copy count, instead of one row per copy. Open the title to pick a copy, or tap Play Best Source.
 
 ### Player
 
