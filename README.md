@@ -94,7 +94,7 @@ Give each playlist a name you recognise, for example the country, the family mem
 
 - **Update now** refreshes only that playlist and its guide.
 - **Edit** changes its name, on/off state, login, link, file, or EPG URL. Saved passwords, MACs, and links are never shown back. Type a new one only if you want to replace it.
-- **Delete** removes only that playlist's channels, titles, and guide. Other playlists, profiles, favourites, and history stay.
+- **Delete** removes only that playlist's channels, titles, and guide. Other playlists, profiles, favourites, and history stay. Leftover rows from a deleted playlist are cleaned up automatically when the app opens.
 - **Refresh EPG** in Edit refreshes only that playlist's guide.
 - Auto-sync updates every enabled playlist one after another. If one playlist fails, for example with an HTTP 502 server error, the others still sync and the failed playlist shows its own error.
 - Channel numbers from each playlist are kept. The same channel in two playlists can show each copy's own number.
@@ -186,6 +186,8 @@ Home is your starting screen. At the top is a large featured title. Below it you
 Continue Watching remembers where you stopped, so you can pick up right where you left off.
 
 ### Live TV
+
+Every channel in your playlists is in the Live list. The count at the top matches the channels you can scroll through, even with very large playlists.
 
 The **Live** screen is your TV guide.
 
