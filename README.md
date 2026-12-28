@@ -268,11 +268,13 @@ Settings is laid out as simple cards. Tap a card to open that section:
 
 ## Updates
 
-RAJAVUE checks for a new version on GitHub once a day. When an update is out, a popup shows what changed. You can choose:
+RAJAVUE checks for a new version on GitHub when you open the app and when you come back to it. When an update is out, a popup shows what changed. You can choose:
 
 - **Update now:** downloads and installs the update. It installs over the old version and keeps your logins, profiles, history, and settings.
-- **Later:** be reminded again later.
-- **Skip:** skip that version.
+- **Later:** be reminded again in a few hours.
+- **Skip:** skip that version. The next version will still prompt.
+
+The popup never interrupts a video. If an update is found while you are watching, it waits until you are back browsing. You can turn the automatic check off in **Settings > Sync > Check for app updates**.
 
 After updating, the first open shows a short **What's new** popup. You can also check manually any time in **Settings > About > Check for updates**.
 
