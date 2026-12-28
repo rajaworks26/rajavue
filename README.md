@@ -414,3 +414,4 @@ No. Updates install over the old version and keep your logins, profiles, history
 Open the in-app Quick Guide in **Settings > About > Quick guide**, then check the [Troubleshooting](#troubleshooting) section above. Most problems are a wrong server address, a missing port number, or weak Wi-Fi.
 
 - **Screens overlapping or ghosting:** update to 0.9.29 or newer. Home rows, tab switches and Settings cards were fixed so headings, posters and cards no longer paint over each other. The opening animation plays on cold start; turn it off in Settings, Appearance, Opening animation.
+- **Slow to open a video, or a copy that never opens:** update to 0.9.33 or newer. The player opens right away and fetches the copy link inside it, with a 10 second limit and then the next copy. Settings, About, Playback starts shows recent start timings by source type. If one source is slow there and another is fast, it is that source answering slowly, not your whole connection.
