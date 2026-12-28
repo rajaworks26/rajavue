@@ -2,47 +2,344 @@
 
 # RAJAVUE
 
-A bring-your-own-sources media player for Android phones and Fire TV / Android TV.
+RAJAVUE is a bring-your-own-sources media player for Android phones and Fire TV / Android TV.
 
-**No content is included.** RAJAVUE is an empty player: you add your own sources
-(IPTV playlist or login, Plex, Jellyfin/Emby, Real-Debrid account library,
-recordings and downloads) and it brings them together in one clean app.
-Every source is optional. Any one source alone works.
+**No content is included.** There are no channels, movies, or series built in. You add your own sources, such as your own IPTV login or playlist, Plex, Jellyfin/Emby, or Real-Debrid account, and RAJAVUE brings them together in one clean app.
 
-## Install
+Every source is optional. You only need one source to get started, and you can add more later.
 
-1. Download the latest `rajavue-X.Y.Z.apk` from
-   [Releases](https://github.com/rajaworks26/rajavue/releases).
-2. Open it on your phone or Fire TV and allow installation when Android asks.
-   On Fire TV: Settings, My Fire TV, Developer options, allow apps from
-   unknown sources / install unknown apps for your file manager.
-3. Open RAJAVUE and add your own source in Settings. Logins are entered only
-   in the app on your device and stay encrypted there.
+## Contents
+
+- [Download and install](#download-and-install)
+- [First-time setup](#first-time-setup)
+- [Add IPTV](#add-iptv)
+- [Add Plex, Jellyfin, or Emby](#add-plex-jellyfin-or-emby)
+- [Add Real-Debrid](#add-real-debrid)
+- [Personal keys worth adding](#personal-keys-worth-adding)
+- [How to use RAJAVUE](#how-to-use-rajavue)
+- [Updates](#updates)
+- [Troubleshooting](#troubleshooting)
+- [Privacy](#privacy)
+- [Frequently asked questions](#frequently-asked-questions)
+
+---
+
+## Download and install
+
+Download the latest version here:
+
+**[Download RAJAVUE](https://github.com/rajaworks26/rajavue/releases/latest)**
+
+On that page, download the file ending in `.apk`, for example `rajavue-0.9.12.apk`.
+
+### Android phone
+
+1. Open the download link above in your phone browser.
+2. Download the `.apk` file.
+3. Open the downloaded file.
+4. If Android asks, allow your browser or Files app to install apps. This is normal when installing an app outside the Play Store.
+5. Tap **Install**, then open RAJAVUE.
+
+When you install a newer version later, it installs over the old version and keeps your logins, profiles, history, and settings. Do not uninstall first, or you will lose your setup.
+
+### Fire TV / Android TV
+
+1. On your Fire TV, install the free **Downloader** app from the Amazon Appstore if you do not already have it.
+2. Go to **Settings > My Fire TV > Developer options**.
+3. Turn on **Install unknown apps** (or **Apps from unknown sources**) for Downloader.
+4. Open Downloader and enter the RAJAVUE release address:
+
+   `https://github.com/rajaworks26/rajavue/releases/latest`
+
+   If typing the full address is slow, you can open that link on your phone first and use a short link service you trust to make a shorter address to type. Only use a short link you created yourself from the address above.
+5. Download the `.apk` file, then choose **Install**.
+6. Open RAJAVUE from your apps list.
+
+Android and Fire TV may show a warning because RAJAVUE is installed directly instead of through an app store. That warning is normal for this kind of install. Only download RAJAVUE from the release link above.
+
+---
+
+## First-time setup
+
+1. Open RAJAVUE.
+2. You may see a **Who's watching?** screen. Pick a profile, add one, or skip it. Profiles are optional and can be set up later.
+3. You may see a source picker asking what you want to add first, such as IPTV, Plex, Jellyfin/Emby, or Real-Debrid. Pick one, or choose **Skip for now**.
+4. RAJAVUE also has a **Quick Guide** with simple swipe-through cards for first-time users. It appears on first launch. You can reopen it any time in **Settings > About > Quick guide**.
+5. Add at least one source using the steps below, then let it sync. The first sync can take a few minutes if your library or playlist is large.
+
+You do not need to add everything. Start with the one source you already have.
+
+---
+
+## Add IPTV
+
+Go to **Settings > Add IPTV**. There are three tabs at the top: **Xtream**, **M3U**, and **Stalker**. Use the one that matches what your provider gave you.
+
+Your login details are entered only inside the app on your device. They stay encrypted on your device. Never screenshot or share them.
+
+### Xtream login
+
+Use this if your provider gave you a server address, a username, and a password.
+
+1. Open **Settings > Add IPTV > Xtream**.
+2. Enter the **server URL** exactly as your provider gave it. Include the port number if they gave you one. For example, if they gave you an address ending in `:8080`, keep that part.
+3. Enter your **username** and **password** exactly as given. Watch out for extra spaces if you copy and paste.
+4. Tap **Test & Save**.
+5. If the test passes, tap **Sync Now** and wait for the sync to finish.
+
+After syncing, live channels appear in **Live**, movies appear in **Movies**, and series appear in **Series**. RAJAVUE splits them automatically.
+
+### M3U playlist
+
+Use this if your provider gave you a playlist link, and usually a guide (EPG) link too.
+
+1. Open **Settings > Add IPTV > M3U**.
+2. Paste your **playlist URL**.
+3. Paste your **EPG URL** if you have one. This is what fills in the TV guide. If you do not have one, you can still watch, but the guide may be empty.
+4. Tap **Save & Sync** and wait for it to finish.
+
+### Stalker portal
+
+Use this if your provider gave you a portal address and a MAC address.
+
+1. Open **Settings > Add IPTV > Stalker**.
+2. Enter the **portal URL**.
+3. Enter the **MAC address** exactly as given.
+4. If your provider also gave you a login name and password, enter those too. They are optional for some portals.
+5. Tap **Test & Save**, then **Sync Now**.
+
+---
+
+## Add Plex, Jellyfin, or Emby
+
+These are optional. Add them only if you already use one of these library servers.
+
+Go to **Settings > Libraries**.
+
+### Plex
+
+1. In the Plex section, tap the sign-in option.
+2. RAJAVUE shows a short code.
+3. On your phone or computer, go to [plex.tv/link](https://plex.tv/link), sign in to your own Plex account, and enter the code.
+4. Wait a few seconds. RAJAVUE should connect and start syncing your libraries.
+
+If the code expires before you enter it, just ask RAJAVUE for a new code and try again.
+
+### Jellyfin or Emby
+
+1. In the Jellyfin/Emby section, enter your **server URL**.
+2. Enter your **username** and **password** for that server.
+3. Save and sync.
+
+Your movies and series will then show up in RAJAVUE alongside your other sources.
+
+---
+
+## Add Real-Debrid
+
+Real-Debrid support is optional and uses your own Real-Debrid account.
+
+1. Sign in to your account at [real-debrid.com](https://real-debrid.com).
+2. On your account page, find your **API token** and copy it.
+3. In RAJAVUE, go to **Settings > Real-Debrid**.
+4. Paste the token and tap **Test connection**.
+5. If the test passes, your Real-Debrid library will appear in **Movies** and **Series**, mixed in with your other sources.
+
+You can also paste a supported link into the Real-Debrid screen in RAJAVUE and play it from there.
+
+Your token stays on your device. Never screenshot or share it. Anyone with your token can use your account.
+
+---
+
+## Personal keys worth adding
+
+RAJAVUE works without any keys. Keys are free, personal, and optional. They simply unlock nicer posters, scores, subtitles, and syncing.
+
+Add them in **Settings > Keys**, then tap **Test Keys** to check they work. Your keys stay on your device.
+
+| Key | What it does | Where to get it | Notes |
+| --- | --- | --- | --- |
+| **TMDB** | Posters, backdrops, overviews, cast, and where-to-watch info | Free account at [themoviedb.org](https://www.themoviedb.org), then **Settings > API** | The short API key or the long Read Access Token both work. This is the most useful key to add first. |
+| **OMDb** | IMDb score, shown only inside a movie or series page | Free key at [omdbapi.com](https://www.omdbapi.com) | After signing up, open the email OMDb sends you and click the activation link, or the key will not work. |
+| **OpenSubtitles** | Download subtitles when a title does not already have them | Account and API key at [opensubtitles.com](https://www.opensubtitles.com) | Only needed for downloading missing subtitles. Subtitles already included in a video work without it. |
+| **Trakt** | Sync your watched history and watchlist with Trakt | Create an API app at [trakt.tv](https://trakt.tv) and copy the client ID and client secret | Only useful if you already use Trakt to track what you watch. |
+
+All of these have free tiers that are plenty for personal use. Never share your keys, and never post a screenshot that shows them.
+
+---
+
+## How to use RAJAVUE
+
+### Home
+
+Home is your starting screen. At the top is a large featured title. Below it you will find rows such as **Continue Watching**, recently added movies and series, live favourites, and your watchlist. Tap any poster to open its page, or tap Play to start watching.
+
+Continue Watching remembers where you stopped, so you can pick up right where you left off.
+
+### Live TV
+
+The **Live** screen is your TV guide.
+
+- Channels are listed with their channel numbers, logos, what is on now, and what is on next.
+- Tap or select a channel to preview it, then open it full screen to watch.
+- Mark channels as **favourites** so they are easy to find.
+- You can **hide categories** you never watch, so the guide stays clean. Hidden categories can be brought back in Settings.
+- If your provider supports it, **catch-up** lets you watch programmes that already aired. Look for past programmes in the guide.
+- **Radar** shows programmes that just started and programmes starting soon, so you can quickly find something to watch.
+- Set **reminders** for upcoming programmes so RAJAVUE lets you know before they start.
+
+### Movies and Series
+
+Browse by category, or sort by recently added, name, or year. Tap a poster to open the title page, where you can read the overview, see the IMDb score if you added an OMDb key, and choose what to play.
+
+If the same movie or episode exists in more than one of your sources, RAJAVUE groups the copies together into one title. **Play Best Source** picks the best copy for you, based on things like quality and reliability, so one tap on Play just works. If you prefer a different copy, open the copies list on the title page and pick the one you want.
+
+For series, episodes are grouped by season. RAJAVUE remembers which episode you watched last.
+
+### Search
+
+Search looks across every source you added at the same time: live channels, movies, and series. Type a title once and see every copy you have, instead of searching each app separately.
+
+### Player
+
+While something is playing:
+
+- **Fill / Fit button:** switch between filling the whole screen and fitting the full picture with black bars. Use Fill if you hate black bars, and Fit if you do not want any of the picture cut off.
+- **CC button:** turn subtitles on or off, pick a subtitle or audio track, and adjust subtitle size and position.
+- **Audio tracks:** switch language or audio format if the video includes more than one.
+- **Seek:** jump back or forward 10 seconds with the on-screen buttons or a double-tap.
+- **Speed:** play faster or slower.
+- **Skip intro:** jump past a series intro when available.
+- **Sleep timer:** stop playback after a set time, handy at bedtime.
+- **Picture-in-picture:** shrink the video into a small window and keep watching while you use other apps, on devices that support it.
+
+### Multiview
+
+Multiview lets you watch up to **4 live channels at once**, great for sports. Pick your channels, start multiview, tap a tile to hear its audio, and tap again to make it full screen.
+
+### Recording and downloads
+
+- Record a live programme from the guide or from the player.
+- Recording padding can start a little early and end a little late, so you do not miss the beginning or the end. You can adjust this in Settings.
+- Download movies and episodes to watch later, where your source allows it.
+- Recordings and downloads are saved on your device and listed in the Recordings area, where you can play or delete them.
+
+### Profiles
+
+Profiles let each person in the house have their own space:
+
+- Separate Continue Watching, history, favourites, and watchlist for each profile
+- A **Kids** profile with kid-friendly categories
+- An optional **PIN** to protect a profile or Settings
+- Avatars and colours so everyone can spot their own profile
+
+Switch profiles from the **Who's watching?** screen or the profile icon.
+
+### Settings
+
+Settings is laid out as simple cards. Tap a card to open that section:
+
+- **Add IPTV:** Xtream, M3U, and Stalker setup, sync, and hidden categories
+- **Libraries:** Plex and Jellyfin/Emby
+- **Real-Debrid:** token, library, and paste-link playback
+- **Keys:** TMDB, OMDb, OpenSubtitles, and Trakt
+- **Playback and Appearance:** subtitles, audio, picture, and how the app looks
+- **Recording:** recording options, padding, and downloads
+- **Profiles:** add, edit, PIN, and Kids settings
+- **Sync:** how often playlists, guide, and libraries refresh
+- **About:** version, Quick Guide, and Check for updates
+
+---
 
 ## Updates
 
-RAJAVUE checks this repository's Releases once a day. When a new version is
-out, the app shows a popup with what changed. Tap **Update now**, then tap
-Install. Your logins, profiles, history and settings are kept. After updating,
-the first open shows a What's new popup. You can also check any time in
-Settings, About, Check for updates, or skip a version you do not want.
+RAJAVUE checks for a new version on GitHub once a day. When an update is out, a popup shows what changed. You can choose:
 
-## Features
+- **Update now:** downloads and installs the update. It installs over the old version and keeps your logins, profiles, history, and settings.
+- **Later:** be reminded again later.
+- **Skip:** skip that version.
 
-- Live TV with guide (EPG), categories, favourites, catch-up, reminders,
-  Radar, multiview up to 4 channels, picture-in-picture
-- Movies and Series with posters, grouped episodes, Continue Watching
-- One search across every source you added, Best Source picks the best copy
-- Plex, Jellyfin/Emby, IPTV (Xtream, M3U, Stalker portal), Real-Debrid
-  library and paste-link playback, recordings and downloads
-- Subtitles and audio tracks, subtitle size/position/sync, skip intro,
-  playback speed, sleep timer
-- Profiles with avatars, PIN and Kids mode
-- Phone and TV layouts, D-pad friendly, works on smaller phones too
+After updating, the first open shows a short **What's new** popup. You can also check manually any time in **Settings > About > Check for updates**.
 
-## Notes
+Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
-- RAJAVUE does not provide, sell or host any channels, movies or series.
-- Your credentials and API keys never leave your device.
-- Updates install over the old version; do not uninstall first or you will
-  lose your setup.
+---
+
+## Troubleshooting
+
+### Video keeps buffering
+
+- Check your Wi-Fi. A weak signal is the most common cause. On Fire TV, try moving the device or router closer, or use a wired connection if you can.
+- Try a lower quality copy. Open the title page and pick a smaller copy from the copies list instead of the best one.
+- Check how many connections your IPTV provider allows. Watching on more devices than your plan allows can cause buffering or errors. Close RAJAVUE on other devices and try again.
+- Restart the app, and if needed restart your router.
+
+### The TV guide (EPG) is empty
+
+- If you use M3U, check that you entered an **EPG URL** in **Settings > Add IPTV > M3U**, and that it is copied exactly.
+- Tap **Sync Now** to refresh the playlist and guide.
+- Some providers only include guide data for part of their channels. RAJAVUE shows guide coverage after a sync, so a partial percentage can be normal.
+- Guide data can take a little while to load after the first sync. Give it a few minutes and check again.
+
+### IPTV login fails
+
+- Re-check the server URL, username, and password exactly as your provider gave them. Copy and paste can add a hidden space at the end.
+- Make sure the server URL includes the **port number** if your provider gave you one, for example an address ending in `:8080`.
+- Use **Test & Save** after fixing anything, so you know right away if it works.
+- If it still fails, ask your provider to confirm your login details and that your account is active. RAJAVUE cannot fix an expired or incorrect login.
+
+### Update will not install
+
+- When RAJAVUE asks, allow it to install apps. On Android, this is usually in **Settings > Apps > RAJAVUE > Install unknown apps**. On Fire TV, check **Settings > My Fire TV > Developer options > Install unknown apps**.
+- Make sure your device has free storage space.
+- Download the update again from **Settings > About > Check for updates**, or install the latest `.apk` manually from the [release page](https://github.com/rajaworks26/rajavue/releases/latest). Installing manually over the old version keeps your setup.
+
+### Fire TV problems
+
+- If the install is blocked, turn on **Install unknown apps** for Downloader, and for RAJAVUE when updating, in **Settings > My Fire TV > Developer options**.
+- If storage is full, delete apps or recordings you no longer need, then try again. Fire TV devices fill up quickly.
+- If the app feels slow, close other apps and restart the Fire TV from **Settings > My Fire TV > Restart**.
+
+### Subtitles are missing
+
+- Open the **CC** menu in the player and check if a subtitle track is available to turn on.
+- Some videos simply do not include subtitles. Add a free **OpenSubtitles** key in **Settings > Keys** to download missing subtitles.
+- If subtitles are too small, too large, or in the wrong spot, adjust size and position in the CC menu.
+
+### Plex code expired
+
+Plex codes only last a short time. Ask RAJAVUE for a new code in **Settings > Libraries**, then enter the new code promptly at [plex.tv/link](https://plex.tv/link).
+
+---
+
+## Privacy
+
+- Your IPTV logins, Plex and Jellyfin/Emby logins, Real-Debrid token, MAC address, and personal keys are stored **encrypted on your device only**.
+- Nothing about your accounts is sent to RAJAVUE or GitHub. RAJAVUE has no account of its own and does not collect your viewing.
+- Your keys and tokens are only used to talk directly to the service they belong to, from your device.
+- Never share screenshots that show your username, password, MAC address, token, or keys. If you need help, describe the error message instead.
+
+---
+
+## Frequently asked questions
+
+**Does RAJAVUE include channels, movies, or series?**
+No. RAJAVUE is only a player. It does not provide, sell, or host any content. You add your own sources.
+
+**Do I need Plex?**
+No. Every source is optional. An IPTV login alone works, a Plex library alone works, and so on. Add only what you already have.
+
+**Does it work on iPhone or iPad?**
+Not yet. RAJAVUE is for Android phones and Fire TV / Android TV only.
+
+**Can Netflix or Prime Video play inside RAJAVUE?**
+No. Those services use copy protection (DRM) that only their own apps can play. If you enable where-to-watch info, RAJAVUE can show that a title is available there and open the official app, but playback happens in that app.
+
+**What does RAJAVUE cost?**
+The app is free. Your own subscriptions, such as IPTV, Plex, or Real-Debrid, are separate and paid to those providers, not to RAJAVUE. The personal keys in this guide all have free tiers.
+
+**Will updating delete my setup?**
+No. Updates install over the old version and keep your logins, profiles, history, and settings. Just do not uninstall first.
+
+**I am stuck. Where do I start?**
+Open the in-app Quick Guide in **Settings > About > Quick guide**, then check the [Troubleshooting](#troubleshooting) section above. Most problems are a wrong server address, a missing port number, or weak Wi-Fi.
