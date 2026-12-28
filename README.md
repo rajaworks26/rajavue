@@ -298,6 +298,13 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
 ## Troubleshooting
 
+### Update seemed to freeze, or the app is slow with a huge catalogue
+
+- Update to the latest RAJAVUE first. Version 0.9.26 fixed an update that could freeze on the opening screen while a very large library was being organized, and general slowness with huge Xtream catalogues (tens of thousands of channels, hundreds of thousands of movies).
+- After updating, the app opens right away. If you see an **Organizing library** banner with a percentage, one-time cleanup is running in the background. You can keep using the app while it runs. Titles may finish merging as it progresses.
+- Closing the app while it organizes is safe. It resumes where it left off next time, it does not start over, and nothing is duplicated or lost. Do not uninstall to fix slowness, that deletes your setup.
+- If it still feels slow after organizing reaches 100%, close and reopen the app once, then check **Settings > About** shows the latest version. Note which screen is slow (Home, Live, Movies, Series or Search) and your live/movie/series counts when asking for help. Cover your server, username and password in screenshots.
+
 ### Movies or Series blank, or bottom menu missing after Search
 
 - Update to the latest RAJAVUE first. Version 0.9.21 fixed Movies and Series opening with a header and chips over a blank grid, and the bottom menu staying hidden after leaving Search. The first posters now show as soon as you open Movies or Series, and Back or a tab tap out of Search always brings the bottom menu back.
