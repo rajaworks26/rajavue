@@ -84,7 +84,7 @@ Your login details are entered only inside the app on your device. They stay enc
 Tap one of the add choices at the bottom of the Playlists screen:
 
 - **M3U link:** paste your playlist URL. Add an EPG URL if you have one, or RAJAVUE uses the guide link inside the playlist header when present. Tap **Save & Sync**.
-- **Xtream Codes:** enter the server URL exactly as given, including the port if there is one, plus your username and password. Tap **Test & Save**, then **Save & Sync**. Live channels, movies, and series split automatically, and the guide comes from the panel unless you add your own EPG URL.
+- **Xtream Codes:** enter the server URL exactly as given, including the port if there is one, plus your username and password. Tap **Test & Save**, then **Save & Sync**. Live channels, movies, and series split automatically, and the guide comes from the panel unless you add your own EPG URL. If the address you entered does not answer, RAJAVUE also tries https, the panel endpoint, and common panel ports by itself, and remembers what worked. You can also paste a full Xtream link as the server and RAJAVUE will use the server part of it.
 - **Stalker portal:** enter the portal URL and MAC address exactly as given. Login and password are optional for some portals. Tap **Test & Save**, then **Save & Sync**.
 - **Local file:** pick an `.m3u` file from your device. RAJAVUE copies it inside the app so it keeps working even if the original file moves. Use **Replace file** in that playlist later to re-import an updated copy, then **Save & Sync**.
 
@@ -104,6 +104,16 @@ Give each playlist a name you recognise, for example the country, the family mem
 - **Match guides more loosely** (Playlists > Guide) is on by default: `&` counts as "and", punctuation and quality tags are ignored, long names one letter apart match, and a channel with no guide borrows its other copy's guide. **Match guides by channel id only** is strict matching by guide id and overrides loose matching. Long-press any channel and choose **Assign guide** to pick its guide by hand, or clear an assigned guide the same way.
 - **Sort favourites** (Playlists > Favourites): My order (long-press a favourite to move it up or down), Channel number, or Name A-Z. **Number favourites 1, 2, 3** counts favourites from 1.
 - **Update playlists** (Playlists > Updates): Off, On startup, Every day, or Every week. It is the same schedule as Settings > Sync, so both screens always agree.
+
+### Per-playlist options (Edit > More choices)
+
+Open a playlist's **Edit** page and tap **More choices**. **Fewer choices** collapses them again.
+
+- **What to load:** Live TV, Movies, and Series switches for this playlist only. Turning one off removes its rows right away and skips that section on sync, so syncs are faster and use less storage. Turning it back on updates the playlist to load it again.
+- **Choose countries:** for big accounts with dozens of countries. RAJAVUE reads the country from each group name and lists each country with its group and channel counts. Tick the ones you want, or use the Canada, USA, India, Pakistan quick pick, then tap **Done**. Unchosen countries hide in Live, Movies, Series, Search, the guide, and multiview without being deleted. Groups with no country always show. Counts update immediately, and choosing everything again brings it all back.
+- **Names editor:** rename this playlist's groups, or clean every group name at once with a preview before applying. Renames are display only, survive syncs, and Reset brings the playlist name back. Long-press a channel in Live to rename that channel.
+- **Lock with PIN:** set a 4 to 8 number PIN for this playlist. Playing its channels or titles, editing it, deleting it, and turning it on ask for the PIN. Names and counts still show. Forgot the PIN? Deleting the playlist is the only way past it, and that asks for a profile PIN when one is set.
+- **Move up / Move down:** set the playlist order. Live playlist sections follow this order.
 
 Updating from an older RAJAVUE version moves your existing Xtream, M3U, and Stalker setup into playlist records automatically. Your logins, channels, guide, favourites, history, profiles, and settings stay.
 
@@ -317,9 +327,11 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 ### IPTV login fails
 
 - Re-check the server URL, username, and password exactly as your provider gave them. Copy and paste can add a hidden space at the end.
-- Make sure the server URL includes the **port number** if your provider gave you one, for example an address ending in `:8080`.
-- Use **Test & Save** after fixing anything, so you know right away if it works.
+- Make sure the server URL includes the **port number** if your provider gave you one, for example an address ending in `:8080`. When no port is entered, RAJAVUE tries https, the panel endpoint, and common panel ports by itself, but the exact address from your provider is always the fastest and most reliable.
+- An HTTP 404 on Xtream sign-in usually means the address shape is wrong: wrong port, http where the panel wants https, or a missing path. RAJAVUE retries the common shapes automatically and the error message names the stage and code it last saw, without showing your server or login.
+- Use **Test & Save** after fixing anything, so you know right away if it works. A working sign-in shows the account status, expiry date, days left, and connections on the playlist card.
 - If one playlist shows an error such as HTTP 502, that playlist's server is having trouble. Your other playlists should still work. Try **Update now** again later.
+- If your account allows only one connection, watching, previewing, multiview, and recording at the same time can stop each other. RAJAVUE warns before it would use a second connection.
 - If it still fails, ask your provider to confirm your login details and that your account is active. RAJAVUE cannot fix an expired or incorrect login.
 
 ### Update will not install
