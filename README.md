@@ -244,6 +244,15 @@ While something is playing:
 - **Sleep timer:** stop playback after a set time, handy at bedtime.
 - **Picture-in-picture:** shrink the video into a small window and keep watching while you use other apps, on devices that support it.
 
+### Codecs, quality and buffer
+
+- **Audio formats:** AAC, MP3, AC3, E-AC3 (including Atmos core), TrueHD, DTS, DTS-HD, FLAC, Opus, Vorbis, ALAC and AMR decode in the app when your device cannot decode them itself, and surround audio downmixes to stereo on a phone speaker so it is always hearable. Passthrough to a receiver or TV only happens when that device can actually take encoded audio. If an audio format fails, RAJAVUE retries the same stream with software audio decoding, then another audio track, then the next copy. Settings, About, Codec support lists what your device decodes in hardware and what falls back to software.
+- **Video formats:** H.264, HEVC, AV1 and VP9 use your device hardware decoder. RAJAVUE does not transcode or software decode video, so a format your device cannot decode falls back to another copy. The player info line shows the video and audio codec, resolution, channels, and whether decoding is hardware or software.
+- **Video enhancement** (Settings, Playback): Low and High pick the highest source quality and scale it cleanly to your screen, and High also prefers higher resolution copies. This does not invent detail. There is no AI upscale, and a low resolution source stays low resolution, just shown at its best. Player info shows source resolution next to your display resolution.
+- **Always highest quality** is on by default for streams that offer several qualities.
+- **Buffer** (Settings, Playback): Low latency starts fast and stays near real time for live TV, but rebuffers sooner on weak internet. Balanced is the default. Large starts slower and rides out weak internet with fewer pauses. If playback rebuffers twice, the buffer steps up by itself for that session and the player info line says so. Player info also shows buffer seconds ahead and bitrate.
+- **Guide times:** programme times are stored in UTC and shown in your device timezone. Each playlist has a Guide time offset under Edit, More choices, Guide: Auto trusts the guide's own timezone, or shift by 30 minute steps if every programme is early or late by the same amount. It applies at once with no resync. The same section shows how many channels have guide data and a Refresh guide now button.
+
 ### Multiview
 
 Multiview lets you watch up to **4 live channels at once**, great for sports. Pick your channels, start multiview, tap a tile to hear its audio, and tap again to make it full screen.
