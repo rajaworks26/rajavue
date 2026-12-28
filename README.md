@@ -30,7 +30,7 @@ Download the latest version here:
 
 **[Download RAJAVUE](https://github.com/rajaworks26/rajavue/releases/latest)**
 
-On that page, download the file ending in `.apk`, for example `rajavue-0.9.12.apk`.
+On that page, download the file ending in `.apk`, for example `rajavue-0.9.15.apk`.
 
 ### Android phone
 
@@ -73,40 +73,34 @@ You do not need to add everything. Start with the one source you already have.
 
 ## Add IPTV
 
-Go to **Settings > Add IPTV**. There are three tabs at the top: **Xtream**, **M3U**, and **Stalker**. Use the one that matches what your provider gave you.
+Go to **Settings > Add IPTV**. This opens **Playlists**. You can add **any number of playlists**, and every enabled playlist merges into Live, Movies, Series, and Search.
 
-Your login details are entered only inside the app on your device. They stay encrypted on your device. Never screenshot or share them.
+Each playlist has its own name, on/off switch, last sync, channel and title counts, guide status, and error message. Turning a playlist off hides its channels and titles everywhere without deleting anything. Turn it back on and they return, with no resync needed if the data is still there.
 
-### Xtream login
+Your login details are entered only inside the app on your device. They stay encrypted on your device. Never screenshot or share them. Playlist lists never show your provider address, username, password, MAC, or playlist link.
 
-Use this if your provider gave you a server address, a username, and a password.
+### Add a playlist
 
-1. Open **Settings > Add IPTV > Xtream**.
-2. Enter the **server URL** exactly as your provider gave it. Include the port number if they gave you one. For example, if they gave you an address ending in `:8080`, keep that part.
-3. Enter your **username** and **password** exactly as given. Watch out for extra spaces if you copy and paste.
-4. Tap **Test & Save**.
-5. If the test passes, tap **Sync Now** and wait for the sync to finish.
+Tap one of the add choices at the bottom of the Playlists screen:
 
-After syncing, live channels appear in **Live**, movies appear in **Movies**, and series appear in **Series**. RAJAVUE splits them automatically.
+- **M3U link:** paste your playlist URL. Add an EPG URL if you have one, or RAJAVUE uses the guide link inside the playlist header when present. Tap **Save & Sync**.
+- **Xtream Codes:** enter the server URL exactly as given, including the port if there is one, plus your username and password. Tap **Test & Save**, then **Save & Sync**. Live channels, movies, and series split automatically, and the guide comes from the panel unless you add your own EPG URL.
+- **Stalker portal:** enter the portal URL and MAC address exactly as given. Login and password are optional for some portals. Tap **Test & Save**, then **Save & Sync**.
+- **Local file:** pick an `.m3u` file from your device. RAJAVUE copies it inside the app so it keeps working even if the original file moves. Use **Replace file** in that playlist later to re-import an updated copy, then **Save & Sync**.
 
-### M3U playlist
+Give each playlist a name you recognise, for example the country, the family member it belongs to, or the type of channels. If you leave the name blank, RAJAVUE uses a simple name like M3U 1 or Xtream 1.
 
-Use this if your provider gave you a playlist link, and usually a guide (EPG) link too.
+### Manage playlists
 
-1. Open **Settings > Add IPTV > M3U**.
-2. Paste your **playlist URL**.
-3. Paste your **EPG URL** if you have one. This is what fills in the TV guide. If you do not have one, you can still watch, but the guide may be empty.
-4. Tap **Save & Sync** and wait for it to finish.
+- **Update now** refreshes only that playlist and its guide.
+- **Edit** changes its name, on/off state, login, link, file, or EPG URL. Saved passwords, MACs, and links are never shown back. Type a new one only if you want to replace it.
+- **Delete** removes only that playlist's channels, titles, and guide. Other playlists, profiles, favourites, and history stay.
+- **Refresh EPG** in Edit refreshes only that playlist's guide.
+- Auto-sync updates every enabled playlist one after another. If one playlist fails, for example with an HTTP 502 server error, the others still sync and the failed playlist shows its own error.
+- Channel numbers from each playlist are kept. The same channel in two playlists can show each copy's own number.
+- **Tidier channel names** is on by default. It cleans styled names and hides separator rows such as `##### SPORTS #####`. Turn it off in Playlists if you prefer names exactly as the playlist wrote them.
 
-### Stalker portal
-
-Use this if your provider gave you a portal address and a MAC address.
-
-1. Open **Settings > Add IPTV > Stalker**.
-2. Enter the **portal URL**.
-3. Enter the **MAC address** exactly as given.
-4. If your provider also gave you a login name and password, enter those too. They are optional for some portals.
-5. Tap **Test & Save**, then **Sync Now**.
+Updating from an older RAJAVUE version moves your existing Xtream, M3U, and Stalker setup into playlist records automatically. Your logins, channels, guide, favourites, history, profiles, and settings stay.
 
 ---
 
@@ -254,7 +248,7 @@ Switch profiles from the **Who's watching?** screen or the profile icon.
 
 Settings is laid out as simple cards. Tap a card to open that section:
 
-- **Add IPTV:** Xtream, M3U, and Stalker setup, sync, and hidden categories
+- **Add IPTV:** Playlists list for any number of M3U, Xtream, Stalker, and local file playlists, plus hidden categories
 - **Libraries:** Plex and Jellyfin/Emby
 - **Real-Debrid:** token, library, and paste-link playback
 - **Keys:** TMDB, OMDb, OpenSubtitles, and Trakt
@@ -293,8 +287,8 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
 ### The TV guide (EPG) is empty
 
-- If you use M3U, check that you entered an **EPG URL** in **Settings > Add IPTV > M3U**, and that it is copied exactly.
-- Tap **Sync Now** to refresh the playlist and guide.
+- Open **Settings > Add IPTV**, find the playlist, and tap **Edit**. Check its EPG URL is copied exactly. For M3U and local files, RAJAVUE can also use the guide link inside the playlist header.
+- Tap **Update now** on that playlist, or **Refresh EPG** in Edit, to refresh only its guide.
 - Some providers only include guide data for part of their channels. RAJAVUE shows guide coverage after a sync, so a partial percentage can be normal.
 - Guide data can take a little while to load after the first sync. Give it a few minutes and check again.
 
@@ -303,6 +297,7 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 - Re-check the server URL, username, and password exactly as your provider gave them. Copy and paste can add a hidden space at the end.
 - Make sure the server URL includes the **port number** if your provider gave you one, for example an address ending in `:8080`.
 - Use **Test & Save** after fixing anything, so you know right away if it works.
+- If one playlist shows an error such as HTTP 502, that playlist's server is having trouble. Your other playlists should still work. Try **Update now** again later.
 - If it still fails, ask your provider to confirm your login details and that your account is active. RAJAVUE cannot fix an expired or incorrect login.
 
 ### Update will not install
