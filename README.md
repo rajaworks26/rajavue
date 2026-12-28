@@ -99,6 +99,11 @@ Give each playlist a name you recognise, for example the country, the family mem
 - Auto-sync updates every enabled playlist one after another. If one playlist fails, for example with an HTTP 502 server error, the others still sync and the failed playlist shows its own error.
 - Channel numbers from each playlist are kept. The same channel in two playlists can show each copy's own number.
 - **Tidier channel names** is on by default. It cleans styled names and hides separator rows such as `##### SPORTS #####`. Turn it off in Playlists if you prefer names exactly as the playlist wrote them.
+- **Sort channels** (Playlists > Channels): Playlist order, Channel number, Name A-Z, or Name Z-A. It applies in All, groups, the guide, and multiview, and playlists stay in their own sections.
+- **Number every group 1, 2, 3** counts channels from 1 inside a group. All channels keeps playlist numbers. **Give a channel's repeats one number** makes copies of the same channel share the first copy's number. **Open Live on** chooses All channels, Favourites, or your Last group. Typing a channel number on a remote or keyboard picks from the list on screen.
+- **Match guides more loosely** (Playlists > Guide) is on by default: `&` counts as "and", punctuation and quality tags are ignored, long names one letter apart match, and a channel with no guide borrows its other copy's guide. **Match guides by channel id only** is strict matching by guide id and overrides loose matching. Long-press any channel and choose **Assign guide** to pick its guide by hand, or clear an assigned guide the same way.
+- **Sort favourites** (Playlists > Favourites): My order (long-press a favourite to move it up or down), Channel number, or Name A-Z. **Number favourites 1, 2, 3** counts favourites from 1.
+- **Update playlists** (Playlists > Updates): Off, On startup, Every day, or Every week. It is the same schedule as Settings > Sync, so both screens always agree.
 
 Updating from an older RAJAVUE version moves your existing Xtream, M3U, and Stalker setup into playlist records automatically. Your logins, channels, guide, favourites, history, profiles, and settings stay.
 
@@ -195,7 +200,7 @@ The **Live** screen is your TV guide.
 
 - Channels are listed with their channel numbers, logos, what is on now, and what is on next.
 - Tap or select a channel to preview it, then open it full screen to watch.
-- Mark channels as **favourites** so they are easy to find.
+- Mark channels as **favourites** so they are easy to find. Long-press a channel for favourites, favourite order, and Assign guide.
 - You can **hide categories** you never watch, so the guide stays clean. Hidden categories can be brought back in Settings.
 - If your provider supports it, **catch-up** lets you watch programmes that already aired. Look for past programmes in the guide.
 - **Radar** shows programmes that just started and programmes starting soon, so you can quickly find something to watch.
@@ -261,7 +266,7 @@ Settings is laid out as simple cards. Tap a card to open that section:
 - **Recording:** recording options, padding, and downloads
 - **Profiles:** add, edit, PIN, and Kids settings
 - **Sync:** how often playlists, guide, and libraries refresh
-- **About:** version, Quick Guide, and Check for updates
+- **About:** version, Quick Guide, update options, legal note, and open-source components
 
 ---
 
@@ -275,7 +280,7 @@ RAJAVUE checks for a new version on GitHub when you open the app and when you co
 
 The popup never interrupts a video. If an update is found while you are watching, it waits until you are back browsing. You can turn the automatic check off in **Settings > Sync > Check for app updates**.
 
-After updating, the first open shows a short **What's new** popup. You can also check manually any time in **Settings > About > Check for updates**.
+After updating, the first open shows a short **What's new** popup. You can also check manually any time in **Settings > About > Check for updates**. About also has **Check automatically**, **Show what's new after an update**, and **Test builds**. Test builds are off by default; turning them on also offers test releases published on GitHub before a full release, which can have rough edges.
 
 Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
