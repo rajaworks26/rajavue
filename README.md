@@ -288,6 +288,13 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
 ## Troubleshooting
 
+### App closes, screens overlap, or preview spins forever
+
+- Update to the latest RAJAVUE first. Version 0.9.20 fixed fast tab switching showing two screens at once, large libraries using too much memory, and the Live preview spinning forever on a stalled channel.
+- If the app ever closes by itself, reopen it and check **Settings > About > Last crash**. Tap **Copy crash summary** and send that text when asking for help. It contains no logins, keys, playlist links, or addresses.
+- If a Live preview says **Preview unavailable, tap to watch**, that channel's preview stream stalled twice. Tap it to watch fullscreen, or pick another channel. The channel itself may still play fine fullscreen.
+- If posters look blank after heavy browsing, close and reopen the app. RAJAVUE keeps a limited poster cache so big libraries cannot fill the device memory.
+
 ### Video keeps buffering
 
 - Check your Wi-Fi. A weak signal is the most common cause. On Fire TV, try moving the device or router closer, or use a wired connection if you can.
