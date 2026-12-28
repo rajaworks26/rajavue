@@ -310,6 +310,15 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 - If a Live preview says **Preview unavailable, tap to watch**, that channel's preview stream stalled twice. Tap it to watch fullscreen, or pick another channel. The channel itself may still play fine fullscreen.
 - If posters look blank after heavy browsing, close and reopen the app. RAJAVUE keeps a limited poster cache so big libraries cannot fill the device memory.
 
+### Xtream sync stops halfway, or the playlist says Partial
+
+- Very large Xtream accounts can drop the connection while movies or series load. RAJAVUE loads live channels first, then movies and series group by group, and keeps every finished section and group. Nothing already loaded is wiped because a later group failed.
+- If the playlist card says **Partial**, for example "Live OK, Movies partial", tap **Resume sync** on the card. It continues with the groups that are missing instead of downloading everything again. **Update now** always does a full sync from scratch.
+- A group that keeps failing is retried a few times, then skipped while the rest load. The card says how many groups were skipped, and Resume sync tries those groups again.
+- To make a huge account load faster, open the playlist, tap **Edit**, then **More choices**. **Choose countries** cuts the download itself: groups outside your chosen countries are not fetched. **What to load** can turn Movies or Series off completely if you only want live TV.
+- If your account allows only one connection, do not watch or preview on another device while it syncs. RAJAVUE stops its own Live preview during a sync and loads groups one at a time.
+- Progress shows the group being loaded, like group 12 of 80, with a running title count. A first sync of a huge catalogue can still take a while on a slow panel. Let it finish, or leave it partial and resume later.
+
 ### Video keeps buffering
 
 - Check your Wi-Fi. A weak signal is the most common cause. On Fire TV, try moving the device or router closer, or use a wired connection if you can.
