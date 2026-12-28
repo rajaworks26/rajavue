@@ -83,17 +83,19 @@ Your login details are entered only inside the app on your device. They stay enc
 
 Tap one of the add choices at the bottom of the Playlists screen:
 
-- **M3U link:** paste your playlist URL. Add an EPG URL if you have one, or RAJAVUE uses the guide link inside the playlist header when present. Tap **Save & Sync**.
-- **Xtream Codes:** enter the server URL exactly as given, including the port if there is one, plus your username and password. Tap **Test & Save**, then **Save & Sync**. Live channels, movies, and series split automatically, and the guide comes from the panel unless you add your own EPG URL. If the address you entered does not answer, RAJAVUE also tries https, the panel endpoint, and common panel ports by itself, and remembers what worked. You can also paste a full Xtream link as the server and RAJAVUE will use the server part of it.
-- **Stalker portal:** enter the portal URL and MAC address exactly as given. Login and password are optional for some portals. Tap **Test & Save**, then **Save & Sync**.
+- **M3U link:** paste your playlist URL. Add an EPG URL if you have one, or RAJAVUE uses the guide link inside the playlist header when present. Tap **Save**.
+- **Xtream Codes:** enter the server URL exactly as given, including the port if there is one, plus your username and password. Tap **Save**. Live channels, movies, and series split automatically, and the guide comes from the panel unless you add your own EPG URL. If the address you entered does not answer, RAJAVUE also tries https, the panel endpoint, and common panel ports by itself, and remembers what worked. You can also paste a full Xtream link as the server and RAJAVUE will use the server part of it.
+- **Stalker portal:** enter the portal URL and MAC address exactly as given. Login and password are optional for some portals. Tap **Save**.
 - **Add with phone (QR):** tap it and a QR code appears. Scan it with your phone camera on the same Wi-Fi, paste the playlist name, type, link or server, username, password or MAC in the phone browser, and tap **Send to RAJAVUE**. The playlist saves encrypted on the TV or phone app and syncs by itself. The code works once, expires in 10 minutes, and only works on your home Wi-Fi. Nothing goes to any outside service. This is the easy way to paste long links instead of typing with a TV remote.
-- **Local file:** pick an `.m3u` file from your device. RAJAVUE copies it inside the app so it keeps working even if the original file moves. Use **Replace file** in that playlist later to re-import an updated copy, then **Save & Sync**.
+- **Local file:** pick an `.m3u` file from your device. RAJAVUE copies it inside the app so it keeps working even if the original file moves. Use **Replace file** in that playlist later to re-import an updated copy. Picking the file saves and syncs it by itself.
 
 Give each playlist a name you recognise, for example the country, the family member it belongs to, or the type of channels. If you leave the name blank, RAJAVUE uses a simple name like M3U 1 or Xtream 1.
 
+There is one **Save** button. Save checks the details in the background, saves them encrypted on your device only when the check passes, then syncs automatically with a progress banner you can cancel. If the check fails, you get a clear error and your working saved details stay untouched. Changing only the name or the on/off switch saves at once with no resync. **Sync now** on a playlist refreshes it with its saved details, and **Delete** removes it.
+
 ### Manage playlists
 
-- **Update now** refreshes only that playlist and its guide.
+- **Sync now** refreshes only that playlist and its guide, using its saved details.
 - **Edit** changes its name, on/off state, login, link, file, or EPG URL. Saved passwords, MACs, and links are never shown back. Type a new one only if you want to replace it.
 - **Delete** removes only that playlist's channels, titles, and guide. Other playlists, profiles, favourites, and history stay. Leftover rows from a deleted playlist are cleaned up automatically when the app opens.
 - **Refresh EPG** in Edit refreshes only that playlist's guide.
@@ -358,7 +360,7 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 ### Xtream sync stops halfway, or the playlist says Partial
 
 - Very large Xtream accounts can drop the connection while movies or series load. RAJAVUE loads live channels first, then movies and series group by group, and keeps every finished section and group. Nothing already loaded is wiped because a later group failed.
-- If the playlist card says **Partial**, for example "Live OK, Movies partial", tap **Resume sync** on the card. It continues with the groups that are missing instead of downloading everything again. **Update now** always does a full sync from scratch.
+- If the playlist card says **Partial**, for example "Live OK, Movies partial", tap **Resume sync** on the card. It continues with the groups that are missing instead of downloading everything again. **Sync now** always does a full sync from scratch.
 - A group that keeps failing is retried a few times, then skipped while the rest load. The card says how many groups were skipped, and Resume sync tries those groups again.
 - To make a huge account load faster, open the playlist, tap **Edit**, then **More choices**. **Choose countries** cuts the download itself: groups outside your chosen countries are not fetched. **What to load** can turn Movies or Series off completely if you only want live TV.
 - If your account allows only one connection, do not watch or preview on another device while it syncs. RAJAVUE stops its own Live preview during a sync and loads groups one at a time.
@@ -374,7 +376,7 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 ### The TV guide (EPG) is empty
 
 - Open **Settings > Add IPTV**, find the playlist, and tap **Edit**. Check its EPG URL is copied exactly. For M3U and local files, RAJAVUE can also use the guide link inside the playlist header.
-- Tap **Update now** on that playlist, or **Refresh EPG** in Edit, to refresh only its guide.
+- Tap **Sync now** on that playlist, or **Refresh guide now** in Edit, to refresh only its guide.
 - Some providers only include guide data for part of their channels. RAJAVUE shows guide coverage after a sync, so a partial percentage can be normal.
 - Guide data can take a little while to load after the first sync. Give it a few minutes and check again.
 
@@ -383,8 +385,8 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 - Re-check the server URL, username, and password exactly as your provider gave them. Copy and paste can add a hidden space at the end.
 - Make sure the server URL includes the **port number** if your provider gave you one, for example an address ending in `:8080`. When no port is entered, RAJAVUE tries https, the panel endpoint, and common panel ports by itself, but the exact address from your provider is always the fastest and most reliable.
 - An HTTP 404 on Xtream sign-in usually means the address shape is wrong: wrong port, http where the panel wants https, or a missing path. RAJAVUE retries the common shapes automatically and the error message names the stage and code it last saw, without showing your server or login.
-- Use **Test & Save** after fixing anything, so you know right away if it works. A working sign-in shows the account status, expiry date, days left, and connections on the playlist card.
-- If one playlist shows an error such as HTTP 502, that playlist's server is having trouble. Your other playlists should still work. Try **Update now** again later.
+- Tap **Save** after fixing anything. Save checks the login first, and only saves and syncs when it works, so a typo never replaces working saved details. A working sign-in shows the account status, expiry date, days left, and connections on the playlist card.
+- If one playlist shows an error such as HTTP 502, that playlist's server is having trouble. Your other playlists should still work. Try **Sync now** again later.
 - If your account allows only one connection, watching, previewing, multiview, and recording at the same time can stop each other. RAJAVUE warns before it would use a second connection.
 - If it still fails, ask your provider to confirm your login details and that your account is active. RAJAVUE cannot fix an expired or incorrect login.
 
