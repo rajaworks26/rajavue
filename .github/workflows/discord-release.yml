@@ -64,6 +64,7 @@ jobs:
           REPO = ENV["REPO"]
           DRY = ENV.get("DRY_RUN", "") == "true"
           FORCE = ENV.get("FORCE", "") == "true"
+          GH_HEADERS = {"Authorization": "Bearer " + ENV["GH_TOKEN"], "Accept": "application/vnd.github+json"}
           errors = []
 
           def req(method, url, body=None, headers=None):
@@ -94,8 +95,7 @@ jobs:
           else:
               t = ENV.get("TAG", "").strip()
               path = "releases/tags/" + t if t else "releases/latest"
-              s, body = req("GET", "https://api.github.com/repos/%s/%s" % (REPO, path),
-                            headers={"Authorization": "Bearer " + ENV["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+              s, body = req("GET", "https://api.github.com/repos/%s/%s" % (REPO, path), headers=GH_HEADERS)
               if s != 200:
                   sys.exit("::error::Could not load release (HTTP %s)" % s)
               rel = json.loads(body)
@@ -111,7 +111,9 @@ jobs:
           stamp = rel.get("published_at") or rel.get("created_at")
           date_txt = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").strftime("%B %d, %Y").replace(" 0", " ")
           label = " (PRERELEASE / BETA)" if pre else ""
-          color = 0xE67E22 if pre else 0x3498DB
+          color = 0xF39C12 if pre else 0xD4AF37
+          CL_COLOR = 0x5865F2
+          DL_COLOR = 0x2ECC71
           footer = {"text": "RAJAVUE \u2022 Your media. Your sources. Your experience."}
           notes = (rel.get("body") or "").replace("\r\n", "\n").strip()
 
@@ -150,6 +152,12 @@ jobs:
               if s in (0, 401, 403, 404):
                   print("::warning::A release link is not publicly reachable (HTTP %s). Members without repository access cannot open it." % s)
                   break
+
+          latest_ok = True
+          if not pre:
+              s, t = req("GET", "https://api.github.com/repos/%s/releases/latest" % REPO, headers=GH_HEADERS)
+              if s == 200:
+                  latest_ok = json.loads(t).get("tag_name") == tag
 
           state = json.load(open(".discord-state/state.json"))
           done = state.setdefault("announced", {}).setdefault(tag, {})
@@ -220,7 +228,7 @@ jobs:
           head = "**Version:** %s \u2022 **Released:** %s\n\n" % (tag, date_txt)
           cl_msgs = []
           for i, c in enumerate(chunks[:6]):
-              e = {"description": (head if i == 0 else "") + c.strip(), "color": color, "footer": footer}
+              e = {"description": (head if i == 0 else "") + c.strip(), "color": CL_COLOR, "footer": footer}
               if i == 0:
                   e["title"] = trunc("\U0001F4CB " + name + " \u2014 Changelog" + label, 256)
                   e["url"] = html_url
@@ -232,7 +240,7 @@ jobs:
           apks = [a for a in rel.get("assets", []) if a["name"].lower().endswith(".apk")]
           files = "\n".join("[%s](%s) \u2014 %.1f MB" % (a["name"], a["browser_download_url"], a["size"] / 1048576.0) for a in apks)
           files = files or "No APK is attached to this release yet. See the [release page](%s)." % html_url
-          dl = {"title": trunc("\U0001F4E5 Latest download \u2014 " + tag, 256), "url": html_url, "color": 0x2ECC71,
+          dl = {"title": trunc("\U0001F4E5 Latest download \u2014 " + tag, 256), "url": html_url, "color": DL_COLOR,
                 "description": "This message is updated automatically with every stable release.",
                 "timestamp": stamp, "footer": footer,
                 "fields": [
@@ -251,16 +259,23 @@ jobs:
               if done.get(key) and not FORCE:
                   print("%s: already announced for %s, skipping." % (key, tag))
                   continue
-              if key == "downloads" and pre:
-                  print("downloads: prerelease, latest-download message left unchanged.")
+              if key == "downloads" and (pre or not latest_ok):
+                  print("downloads: prerelease or not the latest stable release, latest-download message left unchanged.")
                   continue
               if DRY:
                   print("DRY RUN %s: %d embed(s) for %s" % (key, len(embeds), tag))
                   continue
               if key == "changelog":
+                  sent = 0 if FORCE else done.get("changelog_sent", 0)
                   ok = True
-                  for e in embeds:
-                      ok = bool(send(secret, wrap([e]))) and ok
+                  for i, e in enumerate(embeds):
+                      if i < sent:
+                          continue
+                      if send(secret, wrap([e])) is None:
+                          ok = False
+                          break
+                      done["changelog_sent"] = i + 1
+                      changed = True
                   res = {} if ok else None
               elif key == "downloads":
                   res = send(secret, wrap(embeds), state.get("downloads_message_id"))
