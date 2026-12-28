@@ -198,7 +198,7 @@ Your Trakt sign-in stays on your device and refreshes by itself. Disconnect anyt
 
 Home is your starting screen. At the top is a large featured title. Below it you will find rows such as **Continue Watching**, recently added movies and series, live favourites, and your watchlist. Tap any poster to open its page, or tap Play to start watching.
 
-Continue Watching remembers where you stopped, so you can pick up right where you left off.
+Continue Watching remembers where you stopped, so you can pick up right where you left off. The same title from more than one source is one card showing every source, like PLEX + IPTV, with one shared resume position from your latest play. Tapping it plays the Best Source at that position; long-press and tap **Choose copy** to pick a specific copy. Removing a card or marking it watched clears every copy. My List is also one entry per title, whichever copy you add it from.
 
 ### Live TV
 
