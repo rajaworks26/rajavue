@@ -86,6 +86,7 @@ Tap one of the add choices at the bottom of the Playlists screen:
 - **M3U link:** paste your playlist URL. Add an EPG URL if you have one, or RAJAVUE uses the guide link inside the playlist header when present. Tap **Save & Sync**.
 - **Xtream Codes:** enter the server URL exactly as given, including the port if there is one, plus your username and password. Tap **Test & Save**, then **Save & Sync**. Live channels, movies, and series split automatically, and the guide comes from the panel unless you add your own EPG URL. If the address you entered does not answer, RAJAVUE also tries https, the panel endpoint, and common panel ports by itself, and remembers what worked. You can also paste a full Xtream link as the server and RAJAVUE will use the server part of it.
 - **Stalker portal:** enter the portal URL and MAC address exactly as given. Login and password are optional for some portals. Tap **Test & Save**, then **Save & Sync**.
+- **Add with phone (QR):** tap it and a QR code appears. Scan it with your phone camera on the same Wi-Fi, paste the playlist name, type, link or server, username, password or MAC in the phone browser, and tap **Send to RAJAVUE**. The playlist saves encrypted on the TV or phone app and syncs by itself. The code works once, expires in 10 minutes, and only works on your home Wi-Fi. Nothing goes to any outside service. This is the easy way to paste long links instead of typing with a TV remote.
 - **Local file:** pick an `.m3u` file from your device. RAJAVUE copies it inside the app so it keeps working even if the original file moves. Use **Replace file** in that playlist later to re-import an updated copy, then **Save & Sync**.
 
 Give each playlist a name you recognise, for example the country, the family member it belongs to, or the type of channels. If you leave the name blank, RAJAVUE uses a simple name like M3U 1 or Xtream 1.
@@ -98,6 +99,7 @@ Give each playlist a name you recognise, for example the country, the family mem
 - **Refresh EPG** in Edit refreshes only that playlist's guide.
 - Auto-sync updates every enabled playlist one after another. If one playlist fails, for example with an HTTP 502 server error, the others still sync and the failed playlist shows its own error.
 - Channel numbers from each playlist are kept. The same channel in two playlists can show each copy's own number.
+- **Hide a channel:** long-press any channel in Live and tap **Hide channel**. It leaves Live, Home and Search for your profile. Unhide it any time in Settings > Appearance > Manage groups, under **Hidden channels**. Hiding a whole category works the same way: long-press a category chip, or use Manage groups.
 - **Tidier channel names** is on by default. It cleans styled names and hides separator rows such as `##### SPORTS #####`. Turn it off in Playlists if you prefer names exactly as the playlist wrote them.
 - **Sort channels** (Playlists > Channels): Playlist order, Channel number, Name A-Z, or Name Z-A. It applies in All, groups, the guide, and multiview, and playlists stay in their own sections.
 - **Number every group 1, 2, 3** counts channels from 1 inside a group. All channels keeps playlist numbers. **Give a channel's repeats one number** makes copies of the same channel share the first copy's number. **Open Live on** chooses All channels, Favourites, or your Last group. Typing a channel number on a remote or keyboard picks from the list on screen.
@@ -110,7 +112,7 @@ Give each playlist a name you recognise, for example the country, the family mem
 Open a playlist's **Edit** page and tap **More choices**. **Fewer choices** collapses them again.
 
 - **What to load:** Live TV, Movies, and Series switches for this playlist only. Turning one off removes its rows right away and skips that section on sync, so syncs are faster and use less storage. Turning it back on updates the playlist to load it again.
-- **Choose countries:** for big accounts with dozens of countries. RAJAVUE reads the country from each group name and lists each country with its group and channel counts. Tick the ones you want, or use the Canada, USA, India, Pakistan quick pick. Rows update in place and keep your scroll position, and the **Done** button sticks to the bottom with the chosen count. Tap **Done** to apply. Unchosen countries hide in Live, Movies, Series, Search, the guide, and multiview without being deleted. Groups with no country always show. Counts update immediately, and choosing everything again brings it all back.
+- **Choose countries:** for big accounts with dozens of countries. RAJAVUE reads the country from each group name and lists each country with its group and channel counts. Tick the ones you want, or tap a preset: **Canada + USA**, **Canada + USA + UK**, **North America + Desi + UK**, **Desi only**, **All countries**, or **Clear**. The screen shows about how many channels and titles the preset keeps before you tap Done. Hindi, Urdu, Punjabi, Gujarati, Bengali, Tamil, Telugu, Malayalam, Kannada, Marathi, Bollywood and Desi groups count as Desi languages even when the group name has no country in it. After the first sync of a very large playlist, RAJAVUE asks once which countries to keep, with the same presets and a Skip choice. It never asks again for that playlist. Rows update in place and keep your scroll position, and the **Done** button sticks to the bottom with the chosen count. Tap **Done** to apply. Unchosen countries hide in Live, Movies, Series, Search, the guide, and multiview without being deleted. Groups with no country always show. Counts update immediately, and choosing everything again brings it all back.
 - **Names editor:** rename this playlist's groups, or clean every group name at once with a preview before applying. Renames are display only, survive syncs, and Reset brings the playlist name back. Long-press a channel in Live to rename that channel.
 - **Lock with PIN:** set a 4 to 8 number PIN for this playlist. Playing its channels or titles, editing it, deleting it, and turning it on ask for the PIN. Names and counts still show. Forgot the PIN? Deleting the playlist is the only way past it, and that asks for a profile PIN when one is set.
 - **Move up / Move down:** set the playlist order. Live playlist sections follow this order.
@@ -230,6 +232,8 @@ For series, episodes are grouped by season. RAJAVUE remembers which episode you 
 
 Search looks across every source you added at the same time: live channels, movies, and series. Each title shows once with its poster, year, sources and copy count, instead of one row per copy. Open the title to pick a copy, or tap Play Best Source. Franchise collections with numbered names, like a film series listed as part 1, part 2 and so on in one source and by proper title in another, merge into the same titles. Combined two-part editions stay as their own labelled title. Movies rank before series and live channels, and franchise films list in year order, so a future series never sits above the films. Best Match only appears for an exact title match.
 
+Search also reads the TV guide. Search a game like **leafs vs NY Rangers**, **habs against bruins**, or just a team name, and RAJAVUE shows **ON NOW** and **COMING UP** programme results: the programme, the channel airing it, and the time, with a LIVE badge or how soon it starts. Tap a live result to watch that channel. Tap an upcoming result to set a reminder or record it. Team nicknames like Leafs, Habs, Raptors and Jays are understood. This uses only the guide already synced on your device, so it works as well as your guide data does.
+
 ### Player
 
 While something is playing:
@@ -292,6 +296,8 @@ Settings is laid out as simple cards. Tap a card to open that section:
 ---
 
 ## Updates
+
+Settings > About > **Get RAJAVUE** shows a QR code friends can scan to download the latest RAJAVUE from GitHub releases.
 
 RAJAVUE checks for a new version on GitHub when you open the app and when you come back to it. When an update is out, a popup shows what changed. You can choose:
 
