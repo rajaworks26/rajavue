@@ -162,9 +162,24 @@ Add them in **Settings > Keys**, then tap **Test Keys** to check they work. Your
 | **TMDB** | Posters, backdrops, overviews, cast, and where-to-watch info | Free account at [themoviedb.org](https://www.themoviedb.org), then **Settings > API** | The short API key or the long Read Access Token both work. This is the most useful key to add first. |
 | **OMDb** | IMDb score, shown only inside a movie or series page | Free key at [omdbapi.com](https://www.omdbapi.com) | After signing up, open the email OMDb sends you and click the activation link, or the key will not work. |
 | **OpenSubtitles** | Download subtitles when a title does not already have them | Account and API key at [opensubtitles.com](https://www.opensubtitles.com) | Only needed for downloading missing subtitles. Subtitles already included in a video work without it. |
-| **Trakt** | Sync your watched history and watchlist with Trakt | Create an API app at [trakt.tv](https://trakt.tv) and copy the client ID and client secret | Only useful if you already use Trakt to track what you watch. |
+| **Trakt** | Sync your watched history and watchlist with Trakt | Create a free API app at [developer.trakt.tv](https://developer.trakt.tv), add redirect URI `rajavue://auth/trakt`, and copy the Client ID only (Trakt no longer issues a client secret) | Only useful if you already use Trakt to track what you watch. See the Trakt steps below. |
 
 All of these have free tiers that are plenty for personal use. Never share your keys, and never post a screenshot that shows them.
+
+### Trakt setup (Client ID only, no secret)
+
+Trakt changed sign-in: new apps get a **Client ID only**, there is no client secret to copy. RAJAVUE uses the secure PKCE sign-in Trakt recommends.
+
+1. Go to [developer.trakt.tv](https://developer.trakt.tv) and create a free API app named RAJAVUE. A **Development** app is fine: it covers you plus up to 16 people you add, so friends and family can sign in with the same Client ID.
+2. In the app's **Redirect URIs**, add this exact line: `rajavue://auth/trakt`
+3. Leave **Allowed origins** blank.
+4. Copy the **Client ID**. Do not screenshot or share it in chat.
+5. In RAJAVUE, go to **Settings > Sync**, paste the Client ID in the Trakt box, and tap **Connect Trakt**.
+6. Your browser opens Trakt. Sign in and approve RAJAVUE. You should come straight back to the app, connected.
+7. If the browser does not return (some TVs), copy the code from the browser address bar, paste it in the **Paste code** box in RAJAVUE, and tap **Use Pasted Code**.
+8. Tap **Sync Trakt Now** to push watched history and your watchlist, and pull your Trakt watchlist in.
+
+Your Trakt sign-in stays on your device and refreshes by itself. Disconnect anytime in Settings > Sync.
 
 ---
 
