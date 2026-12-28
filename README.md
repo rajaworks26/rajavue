@@ -187,6 +187,8 @@ Continue Watching remembers where you stopped, so you can pick up right where yo
 
 ### Live TV
 
+Channels are organized by playlist: each playlist keeps its own groups, in playlist order, with channel numbers in order inside each group. Favourites stay in the Favourites filter and do not jump to the top of All.
+
 Every channel in your playlists is in the Live list. The count at the top matches the channels you can scroll through, even with very large playlists.
 
 The **Live** screen is your TV guide.
@@ -215,7 +217,8 @@ Search looks across every source you added at the same time: live channels, movi
 
 While something is playing:
 
-- **Fill / Fit button:** switch between filling the whole screen and fitting the full picture with black bars. Live channels show the whole picture by default so scores and tickers are never cut off. Movies and series fill the screen by default. Your choice is remembered separately for live and for movies/series.
+- **Display:** tap the fullscreen button to cycle Fit (whole picture, black bars), Stretch (fills the whole screen with nothing cut off, slight stretch), Fill screen (fills and crops the edges), and 16:9 (forces a 16:9 picture). Long-press the button, or open player settings and tap Display, to pick directly. Apply to all channels is on by default; turn it off to remember a different Display choice per channel. Live channels show the whole picture by default so scores and tickers are never cut off. Movies and series fill the screen by default.
+- **Quality:** in player settings, tap Quality to see Automatic plus every quality the stream offers, with resolution and Mbps, for example 1920 x 1080 at 4.7 Mbps. Picking one locks it for that playback; Automatic lets the app choose. Streams with only one quality say so.
 - **CC button:** turn subtitles on or off, pick a subtitle or audio track, and adjust subtitle size and position.
 - **Audio tracks:** switch language or audio format if the video includes more than one.
 - **Seek:** jump back or forward 10 seconds with the on-screen buttons or a double-tap.
