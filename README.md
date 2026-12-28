@@ -30,7 +30,7 @@ Download the latest version here:
 
 **[Download RAJAVUE](https://github.com/rajaworks26/rajavue/releases/latest)**
 
-On that page, download the file ending in `.apk`, for example `rajavue-0.9.15.apk`.
+On that page, download the file ending in `.apk`, for example `rajavue-0.9.16.apk`.
 
 ### Android phone
 
@@ -213,7 +213,7 @@ Search looks across every source you added at the same time: live channels, movi
 
 While something is playing:
 
-- **Fill / Fit button:** switch between filling the whole screen and fitting the full picture with black bars. Use Fill if you hate black bars, and Fit if you do not want any of the picture cut off.
+- **Fill / Fit button:** switch between filling the whole screen and fitting the full picture with black bars. Live channels show the whole picture by default so scores and tickers are never cut off. Movies and series fill the screen by default. Your choice is remembered separately for live and for movies/series.
 - **CC button:** turn subtitles on or off, pick a subtitle or audio track, and adjust subtitle size and position.
 - **Audio tracks:** switch language or audio format if the video includes more than one.
 - **Seek:** jump back or forward 10 seconds with the on-screen buttons or a double-tap.
