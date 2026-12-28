@@ -211,7 +211,7 @@ The **Live** screen is your TV guide.
 - Channels are listed with their channel numbers, logos, what is on now, and what is on next.
 - Tap or select a channel to preview it, then open it full screen to watch.
 - Mark channels as **favourites** so they are easy to find. Long-press a channel for favourites, favourite order, and Assign guide.
-- You can **hide categories** you never watch in Live, Movies and Series, so every screen stays clean. Long-press a category chip in Movies or Series to hide it, or open **Manage categories**. Hidden titles leave Browse, Home and Search, unless the same title also has a visible copy. Bring categories back in Manage categories or Settings, Playlists, Hidden categories.
+- You can **hide categories** you never watch in Live, Movies and Series, so every screen stays clean. Long-press a category chip in Movies or Series to hide it, or open **Manage categories**. Hidden titles leave Browse, Home and Search, unless the same title also has a visible copy. Bring categories back in Manage categories or Settings, Playlists, Hidden categories. **Hide adult categories** in Manage categories or Playlists hides every adult, xxx or 18+ category across Live, Movies and Series in one tap, and **Unhide adult** brings them back. Adult categories also stay off the Home hero and rows by default. Turn on **Show adult on Home** in Settings, Appearance, Home if you want them there. Kids profiles never show them on Home.
 - If your provider supports it, **catch-up** lets you watch programmes that already aired. Look for past programmes in the guide.
 - **Radar** shows programmes that just started and programmes starting soon, so you can quickly find something to watch.
 - Set **reminders** for upcoming programmes so RAJAVUE lets you know before they start.
@@ -300,8 +300,8 @@ Never uninstall RAJAVUE to update it. Installing over the top keeps everything.
 
 ### Update seemed to freeze, or the app is slow with a huge catalogue
 
-- Update to the latest RAJAVUE first. Version 0.9.26 fixed an update that could freeze on the opening screen while a very large library was being organized, and general slowness with huge Xtream catalogues (tens of thousands of channels, hundreds of thousands of movies).
-- After updating, the app opens right away. If you see an **Organizing library** banner with a percentage, one-time cleanup is running in the background. You can keep using the app while it runs. Titles may finish merging as it progresses.
+- Update to the latest RAJAVUE first. Version 0.9.27 makes library organizing gentle: small batches, pauses while you tap, scroll or watch, and a Pause button on the banner. Earlier versions could freeze the app or show "isn't responding" while organizing a huge catalogue.
+- After updating, the app opens right away and your organizing progress is kept. If you see an **Organizing library** banner with a percentage, one-time cleanup is running in the background. Keep using the app, tap **Pause** on the banner any time, or pause it in Settings, Appearance, Home. Titles may finish merging as it progresses.
 - Closing the app while it organizes is safe. It resumes where it left off next time, it does not start over, and nothing is duplicated or lost. Do not uninstall to fix slowness, that deletes your setup.
 - If it still feels slow after organizing reaches 100%, close and reopen the app once, then check **Settings > About** shows the latest version. Note which screen is slow (Home, Live, Movies, Series or Search) and your live/movie/series counts when asking for help. Cover your server, username and password in screenshots.
 
