@@ -73,7 +73,7 @@ You do not need to add everything. Start with the one source you already have.
 
 ## Add IPTV
 
-Go to **Settings > Add IPTV**. This opens **Playlists**. You can add **any number of playlists**, and every enabled playlist merges into Live, Movies, Series, and Search.
+Go to **Settings > Add IPTV**. This opens **Playlists**. You can add **any number of playlists**, and every enabled playlist merges into Live, Movies, Series, and Search. Turning a playlist Off hides its channels and titles everywhere, including Recent, Favourites, Home, Search, Continue Watching and multiview, without deleting anything. Turn it back On to restore them.
 
 Each playlist has its own name, on/off switch, last sync, channel and title counts, guide status, and error message. Turning a playlist off hides its channels and titles everywhere without deleting anything. Turn it back on and they return, with no resync needed if the data is still there.
 
