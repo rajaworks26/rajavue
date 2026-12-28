@@ -295,6 +295,8 @@ Settings is laid out as simple cards. Tap a card to open that section:
 
 ---
 
+Syncing a huge playlist runs in the background in small batches. The screen stays usable, a banner shows progress with **Cancel sync**, and Back leaves the sync running. Loaded sections are kept if you cancel or the connection drops, and **Resume sync** continues. On phones with 4 GB of RAM or less, low-memory mode uses smaller batches automatically.
+
 ## Sync phone and TV
 
 Copy your setup between phone and TV on your home Wi-Fi. No cloud account, and nothing leaves your home network.
