@@ -1,0 +1,268 @@
+{
+  "announced": {
+    "v0.9.34": {
+      "announcements": true,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.35": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.36": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.37": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.38": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.39": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.40": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.41": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.42": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.43": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.44": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.45": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.46": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.47": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.48": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.49": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.50": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.51": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.52": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.53": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.54": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.55": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.56": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true,
+      "downloads": true
+    },
+    "v0.9.57": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.58": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.59": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.60": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.61": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.62": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.63": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.64": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.65": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.66": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.67": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.68": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.69": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.70": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.71": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.72": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.73": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.74": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.75": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.76": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.77": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.78": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.79": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.80": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    },
+    "v0.9.81": {
+      "announcements": true,
+      "changelog_sent": 1,
+      "changelog": true
+    }
+  },
+  "downloads_message_id": "1587175938481987729",
+  "downloads_tag": "v0.9.56"
+}
